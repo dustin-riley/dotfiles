@@ -48,6 +48,17 @@ else
     ln -s "$EFS_DIR/.codex/auth.json" "$HOME/.codex/auth.json"
 fi
 
+# Persist pi logins and settings on EFS. Obsidian's post-create installs pi and
+# writes its own extensions into ~/.pi/agent, so only these files are linked.
+mkdir -p "$HOME/.pi/agent" "$EFS_DIR/.pi/agent"
+for f in auth.json settings.json; do
+    if [ -f "$HOME/.pi/agent/$f" ] && [ ! -L "$HOME/.pi/agent/$f" ] && [ ! -e "$EFS_DIR/.pi/agent/$f" ]; then
+        mv "$HOME/.pi/agent/$f" "$EFS_DIR/.pi/agent/$f"
+    fi
+    rm -f "$HOME/.pi/agent/$f"
+    ln -s "$EFS_DIR/.pi/agent/$f" "$HOME/.pi/agent/$f"
+done
+
 # Re-stow claude and gh into the EFS-backed ~/.claude and ~/.config/gh.
 if command -v stow &>/dev/null; then
     for pkg in claude gh; do
