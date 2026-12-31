@@ -13,7 +13,7 @@ Pi Roam reads skills from the machine a session works on, so install this on eve
 ## Changed on purpose
 
 - The main agent writes the code. Upstream hands it to a subagent. `interrogate` also runs on risky changes, to replace that separate review.
-- PRs open only on request. Review feedback needs approval before a code change or a reply, so `babysit` only reports by default. Merging playbooks run only on request.
+- PRs open only on request. `babysit` fixes P0 feedback that keeps the agreed architecture and straightforward P1 feedback, and surfaces the rest. It closes out bot threads itself, and never replies to a person without approval. Merging playbooks run only on request.
 
 ## Changed to fit Pi Roam
 

@@ -1,15 +1,5 @@
 # Personal working preferences
 
-## Pull requests
-
-- Keep PR descriptions concise and succinct.
-- Describe the final state of the change, not the history of how it evolved.
-- Include only the context a reviewer needs to complete the review.
-- Honor every required repository PR template section, but keep sections minimal when there is little to say.
-
-## Review feedback
-
-- When monitoring or babysitting a PR, inspect and summarize human and automated review feedback.
-- Review feedback is not authorization to change code or post a reply.
-- Do not implement suggestions or respond to review comments unless my current request explicitly authorizes it.
-- If authorization is absent, explain the feedback and proposed response, then wait for approval.
+- Keep PR descriptions short. Describe the final state, not how it evolved. Fill in the repository's template, minimally.
+- When I ask you to babysit a PR or handle its feedback, check each comment against the code first. Fix P0 feedback unless the fix would materially change the agreed architecture, and P1 feedback that is straightforward. Surface everything else to me with your recommendation.
+- Never reply to, resolve, or react to a person's comment without my approval of the exact text, because it goes out under my name. Reply to and resolve bot comments yourself once they are fixed or proven wrong, and start each reply with "Automated reply from Dustin's agent:". If a person has joined the thread, or you can't tell, treat it as a person's.
