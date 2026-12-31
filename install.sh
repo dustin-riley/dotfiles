@@ -121,7 +121,7 @@ else
 fi
 
 # Stow packages — only stow macOS-specific packages on Darwin
-PACKAGES="claude gh git zsh zellij"
+PACKAGES="claude gh git pi zsh zellij"
 if [ "$OS" = "Darwin" ]; then
     PACKAGES="$PACKAGES ghostty vscode"
 fi
@@ -148,6 +148,9 @@ done
 
 info "Stowing dotfiles ($PACKAGES)..."
 cd "$DOTFILES"
+# Create this first so stow links its contents. Otherwise it links the whole
+# folder, and anything Pi writes there lands in this public repo.
+mkdir -p "$HOME/.config/pi"
 stow -t ~ $PACKAGES
 ok "All packages stowed"
 
