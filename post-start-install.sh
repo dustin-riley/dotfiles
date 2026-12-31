@@ -59,6 +59,19 @@ for f in auth.json settings.json; do
     ln -s "$EFS_DIR/.pi/agent/$f" "$HOME/.pi/agent/$f"
 done
 
+# mcp2cli rejects symlinked OAuth directories. Point only Figma at EFS.
+FIGMA_CLI=/workspaces/obsidian/ai-config/mcp2cli/figma/figma-mcp-cli
+if [ -x "$FIGMA_CLI" ] && mountpoint -q "$EFS_DIR"; then
+    install -d -m 700 "$EFS_DIR/.mcp2cli-auth"
+    mkdir -p "$HOME/.local/bin"
+    {
+        echo '#!/bin/bash'
+        printf 'export MCP2CLI_AUTH_DIR=%q\n' "$EFS_DIR/.mcp2cli-auth"
+        printf 'exec %q "$@"\n' "$FIGMA_CLI"
+    } > "$HOME/.local/bin/figma-mcp-cli"
+    chmod +x "$HOME/.local/bin/figma-mcp-cli"
+fi
+
 # Re-stow claude and gh into the EFS-backed ~/.claude and ~/.config/gh.
 if command -v stow &>/dev/null; then
     for pkg in claude gh; do
