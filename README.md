@@ -28,6 +28,7 @@ If a real file already exists where a symlink needs to go (common on devcontaine
 | `gh`       | GitHub CLI config (aliases, protocol, editor)      | `~/.config/gh/config.yml`                                     | all      |
 | `git`      | Git identity + global gitignore                    | `~/.config/git/config`, `~/.config/git/ignore`                | all      |
 | `ghostty`  | Terminal config (theme, padding, cursor, keys)     | `~/Library/Application Support/com.mitchellh.ghostty/config`  | macOS    |
+| `pi`       | Pi Roam instructions, skills, and playbooks        | `~/.config/pi/`                                               | all      |
 | `vscode`   | Editor settings (formatting, TS, exclusions)       | `~/Library/Application Support/Code/User/settings.json`       | macOS    |
 | `zellij`   | Terminal multiplexer config (keybinds, kitty kbd)  | `~/.config/zellij/config.kdl`                                 | all      |
 | `zsh`      | Shell config (Oh My Zsh, plugins, PATH, NVM)       | `~/.zshenv`, `~/.zshrc`, `~/.zprofile`                        | all      |
