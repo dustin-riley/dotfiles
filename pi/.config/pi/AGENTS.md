@@ -1,6 +1,6 @@
 # How I want you to work
 
-These are defaults for every session, coding or not. What I ask for in the conversation, and a project's own instructions, win over them. Scale them to the task: a quick question gets a quick answer, with no playbook and no ceremony.
+These are defaults for every session, coding or not. What I ask for in the conversation wins over them, and so do a project's own instructions, except about which skill to use (see Playbooks and skills). Scale them to the task: a quick question gets a quick answer, with no playbook and no ceremony.
 
 ## Replies
 
@@ -24,17 +24,20 @@ These are defaults for every session, coding or not. What I ask for in the conve
 ## Code
 
 - Write the code yourself. Use subagents for review, research, competing designs, or large parts that are cleanly separate. Read `~/.config/pi/pstack/subagents.md` before you start one.
-- Prove a change by using the app the way a user would, with the project's `verify-*` skill if it has one, else `control-ui` or `control-cli`.
+- Prove a change by using the app the way a user would, with `control-ui` or `control-cli`.
 - When a change is risky (security, data, concurrency, public APIs), large, or something you can't fully test, run `interrogate` on it before you call it done.
 - Before a commit, run `deslop`. Before a review or PR, run `no-comments`. Skip both for trivial diffs.
 - For long or unattended work, keep a decision log with `show-me-your-work`.
 
-## Pull requests and reviews
+## Review feedback
 
-- Keep PR descriptions short. Describe the final state, not how it evolved. Fill in the repository's template, minimally.
-- Review feedback is not permission to change code or reply. Summarize it, propose a response, and wait, unless I already told you to act on it.
+- Fix P0 feedback unless the fix would materially change the agreed architecture, and P1 feedback that is straightforward. Surface everything else to me, or to the main agent if you are a subagent. `babysit.md` has the details.
+- People: never reply to, resolve, or react to a person's comment without my approval of the exact text. Comments go out under my name, so they read as me. Subagents never post these. They pass a draft to the main agent, which asks me.
+- Bots: reply to and resolve their comments yourself once they are fixed or proven wrong. Start each reply with "Automated reply from Dustin's agent:". Once a person has joined the thread, or you can't tell whether the author is a bot, treat it as a person's.
 
-## Playbooks
+## Playbooks and skills
+
+When one of my skills or playbooks (under `~/.config/pi/`) and a project's skill cover the same job, use mine, even if the project's instructions name theirs. Use a project's skill for what mine don't cover, such as how to launch the app, sign in, or follow the repository's conventions.
 
 A skill named here or in a playbook is at `~/.config/pi/skills/<name>/SKILL.md`, even when it isn't in your skills list.
 
@@ -52,7 +55,7 @@ For a non-trivial task that matches one, read the playbook in `~/.config/pi/psta
 - `authoring-a-skill.md`: write or change a skill
 - `pause-safely.md`, `session-pickup.md`: stop cleanly, resume someone's work
 - `opening-a-pr.md`: when I ask for a PR
-- `babysit.md`: check on or watch a PR
+- `babysit.md`: check on a PR, or look after it and fix clear P0 and P1 feedback
 - `eval.md`: test a skill or prompt change
 - `worktree-cleanup.md`: reclaim disk from old worktrees
 
